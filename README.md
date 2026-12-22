@@ -1,226 +1,142 @@
 # ScanFood TN
 
-**A Smart Food Management and Shopping Assistant**
+**Application mobile intelligente dédiée à l'analyse des produits alimentaires et à la gestion des achats et du budget alimentaire.**
 
-ScanFood TN is a mobile application designed to help consumers make informed food-related decisions. It combines product information, nutritional analysis, price comparison, food inventory management, expense tracking, and AI-powered assistance within a single platform.
+## 1. Présentation du projet
 
-The project aims to improve food awareness, simplify shopping decisions, and support better management of household food consumption.
+ScanFood TN est une application mobile développée dans le cadre d'un projet universitaire à SUP'COM. Elle a pour objectif d'aider les consommateurs à faire des choix alimentaires plus éclairés et à mieux gérer leurs achats.
 
-## Table of Contents
+Grâce à la lecture des codes-barres, l'application permet d'accéder aux informations des produits alimentaires, notamment leurs valeurs nutritionnelles, leurs ingrédients et leurs allergènes. Elle propose également des fonctionnalités de comparaison des prix, de gestion des courses, de suivi des dépenses et d'assistance basée sur l'intelligence artificielle.
 
-- [Project Overview](#project-overview)
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [System Architecture](#system-architecture)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Environment Configuration](#environment-configuration)
-- [Running the Application](#running-the-application)
-- [Project Context](#project-context)
-- [Author](#author)
+Le projet repose sur une architecture client-serveur composée de trois éléments principaux :
 
-## Project Overview
+- **Frontend :** application mobile développée avec Flutter et Dart.
+- **Backend :** API REST développée avec Python et FastAPI.
+- **Base de données :** PostgreSQL pour le stockage et la gestion des données.
 
-ScanFood TN consists of three main components:
+Une intégration de l'API Google Gemini permet également de proposer un assistant conversationnel dédié aux questions alimentaires.
 
-- **Mobile Application:** Provides the user interface and core application features.
-- **Backend API:** Handles business logic, authentication, data processing, and communication between components.
-- **Database:** Stores application data, including users, products, shops, and user activity.
+## 2. Fonctionnalités principales
 
-An AI-powered assistant is also integrated to provide conversational food-related assistance.
+### Analyse des produits alimentaires
+- Lecture des codes-barres pour identifier les produits.
+- Consultation des informations nutritionnelles.
+- Affichage des ingrédients et des allergènes.
+- Consultation du score nutritionnel des produits.
 
-## Features
+### Gestion des achats
+- Comparaison des prix entre différents magasins.
+- Gestion d'un panier intelligent.
+- Ajout de produits aux favoris.
+- Consultation de l'historique des scans.
 
-### Product Information and Analysis
-- Barcode scanning and product identification.
-- Detailed nutritional information.
-- Ingredient and allergen information.
-- Nutritional scoring.
+### Gestion alimentaire
+- Gestion des produits disponibles dans le réfrigérateur.
+- Suggestions de recettes.
+- Suivi des dépenses alimentaires.
+- Gestion et suivi du budget.
 
-### Shopping Assistance
-- Product price comparison across shops.
-- Smart shopping basket management.
-- Product favorites.
-- Scan history.
+### Assistant intelligent
+- Assistant conversationnel intégré à l'application.
+- Intégration de Google Gemini API.
+- Assistance et recommandations liées à l'alimentation et à la gestion des dépenses.
 
-### Food Management
-- Food inventory management.
-- Recipe suggestions.
-- Expense tracking.
-- Budget management.
+## 3. Technologies utilisées
 
-### AI-Powered Assistance
-- Conversational food-related assistance.
-- Integration with Google Gemini API.
-- Support for food recommendations and practical suggestions.
-
-## Technology Stack
-
-| Layer | Technologies |
+| Composant | Technologies |
 |---|---|
-| Mobile | Flutter, Dart |
+| Application mobile | Flutter, Dart |
 | Backend | Python, FastAPI |
-| Database | PostgreSQL |
+| Base de données | PostgreSQL |
 | ORM | SQLAlchemy |
-| Database Migrations | Alembic |
-| Authentication | JWT |
-| AI Integration | Google Gemini API |
-| Communication | REST API |
+| Migrations | Alembic |
+| Authentification | JWT |
+| Intelligence artificielle | Google Gemini API |
+| Communication | API REST |
 
-## System Architecture
-
-```text
-+---------------------------+
-|    Flutter Mobile App     |
-|                           |
-|  User Interface & Logic   |
-+-------------+-------------+
-              |
-              | REST API
-              |
-+-------------v-------------+
-|       FastAPI Backend     |
-|                           |
-| Authentication            |
-| Business Logic            |
-| Data Processing           |
-| AI Integration            |
-+----------+----------------+
-           |
-     +-----+------+
-     |            |
-+----v------+ +---v-----------+
-| PostgreSQL| | Google Gemini |
-| Database  | | API           |
-+-----------+ +---------------+
-```
-
-## Project Structure
+## 4. Structure du projet
 
 ```text
 scanfood-tn/
-|
-|-- backend/
-|   |-- app/
-|   |-- ...
-|
-|-- mobile/
-|   |-- lib/
-|   |-- android/
-|   |-- ...
-|
-|-- database/
-|
-|-- docs/
-|
-|-- .gitignore
-|-- README.md
+│
+├── backend/             # API et logique métier
+│
+├── mobile/              # Application mobile Flutter
+│
+├── database/            # Ressources liées à la base de données
+│
+├── docs/                # Documentation du projet
+│
+├── .gitignore
+│
+└── README.md
 ```
 
-## Getting Started
+## 5. Installation et exécution
 
-### Prerequisites
+### 5.1. Prérequis
 
-Ensure that the following tools are installed:
+Avant de commencer, vérifier que les outils suivants sont installés :
 
-- Python 3.12 or later
+- Git
+- Python 3.12 ou version ultérieure
 - Flutter SDK
 - Dart SDK
 - PostgreSQL
-- Git
 
-### 1. Clone the Repository
+### 5.2. Récupération du projet
+
+Cloner le dépôt GitHub :
 
 ```bash
 git clone https://github.com/Guirat-Ayoub/scanfood-tn.git
+```
+
+Accéder au répertoire du projet :
+
+```bash
 cd scanfood-tn
 ```
 
-### 2. Backend Setup
+### 5.3. Installation et exécution du backend
 
-Navigate to the backend directory:
+**Étape 1 : Accéder au répertoire backend**
 
 ```bash
 cd backend
 ```
 
-Create a Python virtual environment:
+**Étape 2 : Créer un environnement virtuel Python**
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it on Windows:
+**Étape 3 : Activer l'environnement virtuel**
+
+Sous Windows PowerShell :
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+Sous Linux ou macOS :
+
+```bash
+source .venv/bin/activate
+```
+
+**Étape 4 : Installer les dépendances**
+
+Installer les bibliothèques Python nécessaires au fonctionnement du backend :
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Database Configuration
+**Étape 5 : Configurer les variables d'environnement**
 
-Create a PostgreSQL database and configure the database connection in the backend environment variables.
-
-Apply database migrations if the project uses Alembic:
-
-```bash
-alembic upgrade head
-```
-
-### 4. Environment Configuration
-
-Create a `.env` file in the backend directory and configure the required environment variables.
-
-Refer to the environment configuration section below.
-
-### 5. Start the Backend
-
-From the backend directory, run:
-
-```bash
-uvicorn app.main:app --reload
-```
-
-The API will be available at:
-
-`http://127.0.0.1:8000`
-
-Interactive API documentation:
-
-`http://127.0.0.1:8000/docs`
-
-### 6. Mobile Application Setup
-
-Open a new terminal and navigate to the mobile directory:
-
-```bash
-cd mobile
-```
-
-Install dependencies:
-
-```bash
-flutter pub get
-```
-
-Run the application:
-
-```bash
-flutter run
-```
-
-Ensure that the API base URL is configured correctly for the target device or emulator.
-
-## Environment Configuration
-
-The backend requires environment variables for database access, authentication, and AI integration.
-
-Example configuration:
+Créer un fichier `.env` dans le répertoire `backend/` et renseigner les paramètres nécessaires :
 
 ```env
 DATABASE_URL=your_database_url
@@ -231,12 +147,88 @@ GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=your_gemini_model
 ```
 
-**Security note:** Never commit real credentials, API keys, or `.env` files to version control.
+Remplacer les valeurs d'exemple par les paramètres de configuration appropriés.
 
-## Project Context
+**Étape 6 : Configurer la base de données**
 
-ScanFood TN is an academic software engineering project developed at SUP'COM.
+Créer la base de données PostgreSQL et vérifier que les informations de connexion correspondent à la variable `DATABASE_URL`.
 
-It brings together mobile application development, backend engineering, relational database management, API integration, and generative AI.
+Appliquer les migrations :
 
-The project provides practical experience in designing and developing a complete client-server application.
+```bash
+alembic upgrade head
+```
+
+**Étape 7 : Démarrer le serveur backend**
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Le backend sera accessible à l'adresse suivante :
+
+```text
+http://127.0.0.1:8000
+```
+
+La documentation interactive de l'API est disponible à :
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 5.4. Installation et exécution du frontend
+
+**Étape 1 : Ouvrir un nouveau terminal**
+
+Depuis la racine du projet, accéder au répertoire mobile :
+
+```bash
+cd mobile
+```
+
+**Étape 2 : Installer les dépendances Flutter**
+
+```bash
+flutter pub get
+```
+
+**Étape 3 : Vérifier la configuration**
+
+Vérifier que l'URL de base de l'API correspond à l'environnement d'exécution utilisé (émulateur Android ou appareil physique).
+
+**Étape 4 : Lancer l'application**
+
+Vérifier qu'un appareil ou un émulateur est disponible :
+
+```bash
+flutter devices
+```
+
+Démarrer ensuite l'application :
+
+```bash
+flutter run
+```
+
+L'application mobile communique avec le backend FastAPI à travers les requêtes HTTP.
+
+## 6. Configuration et sécurité
+
+Les informations sensibles, telles que les clés API, les identifiants de connexion à la base de données et les secrets JWT, doivent être stockées dans des variables d'environnement.
+
+Le fichier `.env` ne doit jamais être publié sur GitHub.
+
+Il est recommandé de fournir un fichier `.env.example` contenant uniquement les noms des variables nécessaires, sans aucune valeur confidentielle.
+
+## 7. Contexte du projet
+
+ScanFood TN est un projet universitaire réalisé à SUP'COM dans le cadre du développement d'une application mobile complète.
+
+Ce projet met en pratique plusieurs domaines du génie logiciel :
+
+- Développement mobile multiplateforme.
+- Conception et développement d'API REST.
+- Gestion de bases de données relationnelles.
+- Authentification et gestion des utilisateurs.
+- Intégration de services d'intelligence artificielle.
